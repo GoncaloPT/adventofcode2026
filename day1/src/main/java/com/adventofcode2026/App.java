@@ -6,6 +6,8 @@ import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Comparator;
+import java.util.Map;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
 
@@ -24,8 +26,14 @@ public class App {
         }
 
 
+    }
+
+    class ByValueComparator<K, V extends Comparable<? super V>> implements Comparator<Map.Entry<K, V>> {
 
 
-
+        @Override
+        public int compare(Map.Entry<K, V> o1, Map.Entry<K, V> o2) {
+            return o1.getValue().compareTo(o2.getValue());
+        }
     }
 }
