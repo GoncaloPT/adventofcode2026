@@ -25,6 +25,14 @@ public class App {
             System.out.println("value is " + a);
         }
 
+        var result = countPerNumber.entrySet().stream()
+                .sorted((a, b) -> b.getValue().compareTo(a.getValue()))
+                .limit(3)
+                .map(Map.Entry::getKey)
+                        .reduce(1, (acc,next) -> acc * next);
+
+        System.out.println(result);
+
 
     }
 
